@@ -10,7 +10,24 @@ Both scripts require Go on `PATH` and build with `CGO_ENABLED=0`. They produce `
 
 ## Use
 
-Set `ORACLE_PASSWORD` (or `PGPASSWORD`) in your environment, then connect:
+Set the password in the same terminal before connecting. In PowerShell:
+
+```powershell
+$secret = Read-Host 'Password' -AsSecureString
+$env:ORACLE_PASSWORD = [System.Net.NetworkCredential]::new('', $secret).Password
+.\out\oracle-cli.exe -h db.example.com -U app -d XEPDB1
+```
+
+In Bash:
+
+```sh
+read -rsp 'Password: ' ORACLE_PASSWORD
+echo
+export ORACLE_PASSWORD
+./out/oracle-cli -h db.example.com -U app -d XEPDB1
+```
+
+Enter the password when prompted; it will not appear on screen. `ORACLE_PASSWORD` is required unless `PGPASSWORD` is set; the CLI itself does not prompt for a password. Other examples:
 
 ```sh
 ./out/oracle-cli -h db.example.com -p 1521 -U app -d XEPDB1
