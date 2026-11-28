@@ -27,7 +27,11 @@ export ORACLE_PASSWORD
 ./out/oracle-cli -h db.example.com -U app -d XEPDB1
 ```
 
-Enter the password when prompted; it will not appear on screen. `ORACLE_PASSWORD` is required; the CLI itself does not prompt for a password. Other examples:
+Enter the password when prompted; it will not appear on screen. `ORACLE_PASSWORD` is required; the CLI itself does not prompt for a password.
+
+To supply a literal password instead, run `$env:ORACLE_PASSWORD = 'your-password'` in PowerShell or `export ORACLE_PASSWORD='your-password'` in Bash before connecting. Replace the placeholder with your password. No CLI flag or argument accepts a password string; a literal shell command may leave it in shell history.
+
+Other examples:
 
 ```sh
 ./out/oracle-cli -h db.example.com -p 1521 -U app -d XEPDB1
