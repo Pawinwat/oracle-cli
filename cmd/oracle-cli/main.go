@@ -40,7 +40,7 @@ func run(args []string, in io.Reader, out, stderr io.Writer) error {
 	}
 	if *help {
 		fmt.Fprintln(out, "Usage: oracle-cli [-h host] [-p port] -U user -d service [-c SQL | -f file] [--csv]")
-		fmt.Fprintln(out, "Password: ORACLE_PASSWORD (or PGPASSWORD). Interactive commands: \\q, \\help.")
+		fmt.Fprintln(out, "Password: ORACLE_PASSWORD. Interactive commands: \\q, \\help.")
 		flags.SetOutput(out)
 		flags.PrintDefaults()
 		return nil
@@ -59,10 +59,7 @@ func run(args []string, in io.Reader, out, stderr io.Writer) error {
 	}
 	password := os.Getenv("ORACLE_PASSWORD")
 	if password == "" {
-		password = os.Getenv("PGPASSWORD")
-	}
-	if password == "" {
-		return errors.New("set ORACLE_PASSWORD or PGPASSWORD")
+		return errors.New("set ORACLE_PASSWORD")
 	}
 
 	db, err := sql.Open("oracle", go_ora.BuildUrl(*host, *port, *service, *user, password, nil))

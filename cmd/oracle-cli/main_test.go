@@ -10,6 +10,15 @@ import (
 	"testing"
 )
 
+func TestOraclePasswordDoesNotUsePostgresPassword(t *testing.T) {
+	t.Setenv("ORACLE_PASSWORD", "")
+	t.Setenv("PGPASSWORD", "postgres-password")
+	err := run([]string{"-U", "app", "-d", "XEPDB1"}, bytes.NewReader(nil), io.Discard, io.Discard)
+	if err == nil || err.Error() != "set ORACLE_PASSWORD" {
+		t.Fatalf("run without ORACLE_PASSWORD: %v", err)
+	}
+}
+
 func TestSplitSQL(t *testing.T) {
 	statements, rest := splitSQL("select 'a;''b' from dual; -- ignored ;\nselect 2 /* ; */ from dual; select 3")
 	want := []string{"select 'a;''b' from dual", "-- ignored ;\nselect 2 /* ; */ from dual"}

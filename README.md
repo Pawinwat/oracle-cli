@@ -27,7 +27,7 @@ export ORACLE_PASSWORD
 ./out/oracle-cli -h db.example.com -U app -d XEPDB1
 ```
 
-Enter the password when prompted; it will not appear on screen. `ORACLE_PASSWORD` is required unless `PGPASSWORD` is set; the CLI itself does not prompt for a password. Other examples:
+Enter the password when prompted; it will not appear on screen. `ORACLE_PASSWORD` is required; the CLI itself does not prompt for a password. Other examples:
 
 ```sh
 ./out/oracle-cli -h db.example.com -p 1521 -U app -d XEPDB1
@@ -46,3 +46,18 @@ On Windows PowerShell, use `.\out\oracle-cli.exe` in place of `./out/oracle-cli`
 `ORACLE_USER` and `ORACLE_SERVICE` can replace `-U` and `-d`. A single positional service name can replace `-d`. Inside the prompt, enter SQL ending in `;`. Use `\q` to quit or `\help` for help. PL/SQL blocks use `/` on a line by itself.
 
 The first version has no command history, completion, SQL*Plus commands, or password prompt. SQL errors make file and command runs exit with a nonzero status.
+
+## Flags
+
+| Flag | Purpose |
+| --- | --- |
+| `-h host` | Database host (default `localhost`) |
+| `-p port` | Database port (default `1521`) |
+| `-U user` | Database user (or `ORACLE_USER`) |
+| `-d service` | Database service (or `ORACLE_SERVICE`; one positional service also works) |
+| `-c SQL` | Run SQL and exit |
+| `-f file` | Run SQL from a file and exit |
+| `--csv` | Write query results as CSV |
+| `--help` | Show help |
+
+`-c` and `-f` cannot be used together. Run `./out/oracle-cli --help` to see the built-in flag list.
